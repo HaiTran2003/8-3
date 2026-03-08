@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chúc Mừng 8/3 - Gửi Em</title>
+
+    <!-- Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Icon -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+
+    <style>
+      :root {
+        --primary-color: #ff9a9e;
+        --secondary-color: #fad0c4;
+        --text-color: #5d4e60;
+        --glass-bg: rgba(255, 255, 255, 0.25);
+        --glass-border: rgba(255, 255, 255, 0.5);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background-image: linear-gradient(to top, #fad0c4 0%, #ffd1ff 100%);
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: var(--text-color);
+      }
+
+      /* Intro Screen */
+
+      #intro-screen {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: opacity 1s ease;
+        z-index: 1000;
+      }
+
+      .arrow-text {
+        color: white;
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-bottom: 10px;
+        text-align: center;
+        animation: pulse 1.5s infinite;
+      }
+
+      .arrow {
+        font-size: 2.5rem;
+        animation: arrowMove 1s infinite;
+      }
+
+      .gift-box {
+        font-size: 100px;
+        cursor: pointer;
+        animation: bounce 2s infinite;
+        filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.2));
+        transition: transform 0.3s;
+      }
+
+      .gift-box:hover {
+        transform: scale(1.1);
+      }
+
+      .click-text {
+        margin-top: 20px;
+        color: white;
+        font-size: 1.2rem;
+        letter-spacing: 2px;
+        animation: pulse 1.5s infinite;
+      }
+
+      /* Main Content */
+
+      #main-content {
+        display: none;
+        width: 90%;
+        max-width: 600px;
+      }
+
+      .card {
+        background: var(--glass-bg);
+        border: 1px solid var(--glass-border);
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+        text-align: center;
+        transform: translateY(50px);
+        opacity: 0;
+        transition: all 1s ease;
+      }
+
+      .card.show {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      .photo-frame {
+        width: 150px;
+        height: 150px;
+        margin: 0 auto 20px;
+        border-radius: 50%;
+        border: 5px solid white;
+        overflow: hidden;
+      }
+
+      .photo-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      h1 {
+        font-family: "Dancing Script", cursive;
+        font-size: 3rem;
+        color: #d63384;
+        margin-bottom: 10px;
+      }
+
+      .message {
+        font-size: 1rem;
+        line-height: 1.8;
+        margin-bottom: 30px;
+      }
+
+      .btn {
+        background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+        border: none;
+        padding: 12px 30px;
+        border-radius: 50px;
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        box-shadow: 0 4px 15px rgba(255, 154, 158, 0.4);
+      }
+
+      .btn:hover {
+        transform: translateY(-3px);
+      }
+
+      /* Hearts */
+
+      .heart {
+        position: absolute;
+        color: #ff6b81;
+        animation: floatUp 4s linear infinite;
+        bottom: -10px;
+        z-index: -1;
+      }
+
+      /* Animations */
+
+      @keyframes bounce {
+        0%,
+        20%,
+        50%,
+        80%,
+        100% {
+          transform: translateY(0);
+        }
+        40% {
+          transform: translateY(-20px);
+        }
+        60% {
+          transform: translateY(-10px);
+        }
+      }
+
+      @keyframes pulse {
+        0% {
+          opacity: 0.6;
+        }
+        50% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0.6;
+        }
+      }
+
+      @keyframes arrowMove {
+        0% {
+          transform: translateY(-5px);
+        }
+        50% {
+          transform: translateY(10px);
+        }
+        100% {
+          transform: translateY(-5px);
+        }
+      }
+
+      @keyframes floatUp {
+        0% {
+          transform: translateY(0) rotate(0deg);
+          opacity: 0;
+        }
+        20% {
+          opacity: 0.8;
+        }
+        100% {
+          transform: translateY(-100vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Nhạc -->
+    <audio id="bg-music" loop>
+      <source
+        src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+        type="audio/mpeg"
+      />
+    </audio>
+
+    <!-- Intro -->
+
+    <div id="intro-screen">
+      <div class="arrow-text">
+        Bấm vào đây
+        <div class="arrow">⬇</div>
+      </div>
+
+      <div class="gift-box" onclick="openGift()">
+        <i class="fas fa-gift"></i>
+      </div>
+
+      <div class="click-text">Bấm vào hộp quà để nhận lời chúc nhé!</div>
+    </div>
+
+    <!-- Main -->
+
+    <div id="main-content">
+      <div class="card">
+        <div class="photo-frame">
+          <img src="img/z7599505074034_e68f82c47ec8636cb9e1124831142e86.jpg" />
+        </div>
+
+        <h1>Chúc Mừng 8/3</h1>
+
+        <div class="message">
+          Nhân ngày Quốc tế Phụ nữ, anh muốn gửi đến em tất cả những lời chúc
+          tốt đẹp nhất. <br /><br />
+
+          Chúc em luôn vui vẻ, hạnh phúc và luôn nở nụ cười thật tươi. Mong rằng
+          hôm nay và những ngày sau nữa sẽ luôn có thật nhiều điều tốt đẹp đến
+          với em.
+        </div>
+
+        <a
+          href="#"
+          class="btn"
+          onclick="alert('Chúc em có một ngày 8/3 tuyệt vời ❤️')"
+        >
+          <i class="fas fa-heart"></i> Gửi yêu thương
+        </a>
+      </div>
+    </div>
+
+    <script>
+      function openGift() {
+        const intro = document.getElementById("intro-screen");
+        const main = document.getElementById("main-content");
+        const music = document.getElementById("bg-music");
+
+        intro.style.opacity = "0";
+
+        music.volume = 0.5;
+        music.play().catch(() => {});
+
+        setTimeout(() => {
+          intro.style.display = "none";
+          main.style.display = "block";
+
+          setTimeout(() => {
+            main.querySelector(".card").classList.add("show");
+            startHeartRain();
+          }, 100);
+        }, 1000);
+      }
+
+      function startHeartRain() {
+        setInterval(createHeart, 300);
+      }
+
+      function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = '<i class="fas fa-heart"></i>';
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 10 + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 4000);
+      }
+    </script>
+  </body>
+</html>
